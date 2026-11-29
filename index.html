@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <title>时时 · PA 初赛路演</title><link rel="icon" href="demo/assets/shishi-companion.png">
+  <link rel="stylesheet" href="slides/deck.css">
+  <link rel="stylesheet" href="slides/stage.css">
+  <link rel="stylesheet" href="slides/pricing.css">
+  <link rel="stylesheet" href="slides/campaign.css">
+  <link rel="stylesheet" href="slides/posters.css">
+</head>
+<body>
+  <div class="reading-track" aria-hidden="true"><i id="progress"></i></div>
+  <header class="masthead">
+    <a class="brand" href="#opening" aria-label="时时 · 回到首页">
+      <span class="pa-stage-clock" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span>
+      <img src="./demo/assets/shishi-companion.png" width="38" height="38" alt="">
+      <b>时时</b><span lang="en">SHISHI</span>
+    </a>
+    <span class="event-name">PA 初赛路演</span>
+    <a class="prototype-link" href="./demo/index.html" target="_blank" rel="noopener">打开原版「时时」 ↗</a>
+    <span class="pa-stage-chapter" hidden>四个场景</span>
+  </header>
+  <main id="slides"><noscript>请在浏览器中启用 JavaScript，查看交互演示。</noscript></main>
+  <nav class="deck-controls" aria-label="路演控制">
+    <button id="prev" type="button" title="上一页（←）" aria-label="上一页"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg></button>
+    <output id="page-count" aria-label="页码"></output>
+    <button id="next" type="button" title="下一页（→）" aria-label="下一页"><svg viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></svg></button>
+    <i aria-hidden="true"></i>
+    <button id="menu" type="button" title="演示目录" aria-label="演示目录" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M3.5 6h.1M3.5 12h.1M3.5 18h.1"/></svg></button>
+    <button id="full" type="button" title="全屏演示" aria-label="全屏演示"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+  </nav>
+  <dialog id="catalog" aria-labelledby="catalog-title">
+    <div class="modal-title"><h2 id="catalog-title">演示目录</h2><button class="quiet" type="button" id="dismiss" aria-label="关闭目录">关闭</button></div>
+    <div id="chapter-list"></div>
+  </dialog>
+  <script>
+    window.PA_DECK = [];
+    const roles = [
+      ['家庭教师','M3 7.5 12 4l9 3.5-9 4.2L3 7.5Zm3 2v6c3.7 2.5 8.3 2.5 12 0v-6m3-2v7'],
+      ['健身教练','M4 9v6m3-9v12m10-12v12m3-9v6M7 12h10'],
+      ['私人营养顾问','M3 12h18c-.5 4.4-3.6 7.5-9 7.5S3.5 16.4 3 12Zm5.5 8h7M8 10c-1.8-1-2.5-2.6-2.3-4.8 2.9.2 4.5 1.5 4.8 4M12 10c.3-4.1 3-6.3 7-6.8-.2 3.8-2.4 6.4-5.9 6.8'],
+      ['调研助理','M4.5 4.5h10v3M4.5 4.5v15h8M7 8h4m-4 3h3m10 8-3-3m1.5-3.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z'],
+      ['私人医生','M4 5v4a4 4 0 0 0 8 0V5M3 5h2m6 0h2M8 13v2a5 5 0 0 0 10 0v-2m2-2a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z']
+    ];
+    window.PA_ROLE = index => {
+      const [name,path] = roles[index];
+      return '<span class="role-mark tone-'+index+'"><span class="role-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg></span><strong>'+name+'</strong></span>';
+    };
+  </script>
+  <script src="slides/market.js"></script>
+  <script src="slides/competition.js"></script>
+  <script src="slides/meet.js"></script>
+  <script src="slides/scenarios.js"></script>
+  <script src="slides/videos.js"></script>
+  <script src="slides/value.js"></script>
+  <script src="slides/costs.js"></script>
+  <script src="slides/posters.js"></script>
+  <script src="slides/campaign.js"></script>
+  <script src="slides/technology.js"></script>
+  <script src="slides/team.js"></script>
+  <script>
+    (() => {
+      const slides = window.PA_DECK;
+      const chapters = ['市场机会','竞品方向与 OPPO 的机会','产品舞台','商业化','技术可行性','团队与 AI'];
+      const get = id => document.getElementById(id);
+      const menu = get('catalog');
+      const full = get('full');
+      const pages = [];
+      const navLinks = [];
+      let current = 0;
+      slides.forEach((slide, index) => {
+        const page = document.createElement('section');
+        page.className = 'deck-page';
+        page.id = slide.id;
+        page.tabIndex = -1;
+        page.hidden = true;
+        page.setAttribute('aria-label', slide.title);
+        page.innerHTML = slide.html;
+        get('slides').append(page);
+        pages.push(page);
+        if (slide.init) slide.init(page);
+      });
+      chapters.forEach((chapter, i) => {
+        const group = document.createElement('section');
+        const heading = document.createElement('h3');
+        heading.textContent = '第' + '一二三四五六'[i] + '部分 · ' + chapter;
+        group.append(heading);
+        slides.forEach((slide, n) => {
+          if (slide.chapter !== i+1) return;
+          const link = document.createElement('a');
+          link.href = '#' + slide.id;
+          link.textContent = slide.title;
+          link.addEventListener('click', () => menu.close());
+          group.append(link);
+          navLinks[n] = link;
+        });
+        get('chapter-list').append(group);
+      });
+      function render(focus = true) {
+        const slideId = location.hash === '#device-scenarios' ? 'research' : location.hash.slice(1);
+        const selected = slides.findIndex(slide => slide.id === slideId);
+        const next = Math.max(0, selected);
+        if (next !== current) slides[current].onLeave?.(pages[current]);
+        current = next;
+        pages.forEach((page, i) => {
+          page.hidden = i !== current;
+          if (i === current) navLinks[i].setAttribute('aria-current','page');
+          else navLinks[i].removeAttribute('aria-current');
+        });
+        const slide = slides[current];
+        const isStage = slide.chapter === 3;
+        document.body.classList.toggle('showing-pa-stage', isStage);
+        document.querySelector('.pa-stage-clock').hidden = !isStage;
+        document.querySelector('.pa-stage-chapter').hidden = !isStage || slide.id === 'meet-shishi';
+        get('prev').disabled = current === 0;
+        get('next').disabled = current === slides.length - 1;
+        get('page-count').textContent = (current+1)+' / '+slides.length;
+        get('progress').style.width = ((current+1)/slides.length*100)+'%';
+        document.title = slide.title+' · 时时路演';
+        if (slide.onEnter) slide.onEnter(pages[current]);
+        if (focus) pages[current].focus({preventScroll:true});
+        window.scrollTo(0,0);
+      }
+      function go(index) { if (slides[index]) location.hash = slides[index].id; }
+      get('prev').addEventListener('click', () => go(current-1));
+      get('next').addEventListener('click', () => go(current+1));
+      get('menu').addEventListener('click', () => menu.showModal());
+      get('dismiss').addEventListener('click', () => menu.close());
+      menu.addEventListener('click', e => {
+        const box=menu.getBoundingClientRect();
+        if(e.target===menu && (e.clientX<box.left || e.clientX>box.right || e.clientY<box.top || e.clientY>box.bottom)) menu.close();
+      });
+      full.hidden = !document.fullscreenEnabled;
+      full.addEventListener('click', async () => {
+        try {
+          if (document.fullscreenElement) await document.exitFullscreen();
+          else await document.documentElement.requestFullscreen();
+        } catch { full.title='可按 F11 进入浏览器全屏'; }
+      });
+      document.addEventListener('fullscreenchange', () => {
+        const active = Boolean(document.fullscreenElement);
+        const label = active ? '退出全屏' : '全屏演示';
+        full.title = label;
+        full.setAttribute('aria-label',label);
+        full.setAttribute('aria-pressed',String(active));
+        full.querySelector('path').setAttribute('d',active ? 'M9 4v5H4m11-5v5h5m0 6h-5v5m-6 0v-5H4' : 'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5');
+      });
+      document.addEventListener('keydown', e => {
+        if (e.defaultPrevented || document.querySelector('dialog[open]') || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input,select,textarea,[contenteditable="true"],[role="tablist"]')) return;
+        const targets = {ArrowLeft:current-1,ArrowRight:current+1,PageUp:current-1,PageDown:current+1,Home:0,End:slides.length-1};
+        if(Object.hasOwn(targets,e.key)){e.preventDefault();go(targets[e.key]);}
+      });
+      window.addEventListener('hashchange', () => render());
+      render(false);
+    })();
+  </script>
+</body>
+</html>

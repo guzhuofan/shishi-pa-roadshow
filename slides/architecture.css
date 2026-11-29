@@ -1,0 +1,82 @@
+#pipeline .tech-page {
+  --connector:clamp(26px,2.6vw,48px);
+  --section-gap:clamp(13px,2vh,25px);
+  display:grid; gap:var(--section-gap);
+}
+#pipeline .page-head { margin:0; }
+#pipeline h1 { margin:8px 0 0; font-size:clamp(33px,2.9vw,54px); }
+#pipeline .tech-architecture {
+  padding:clamp(15px,1.4vw,28px); border:1px solid #d6e2ef; border-radius:22px;
+  background:linear-gradient(118deg,#fff,#f4f8fd); box-shadow:0 8px 24px #425f8109;
+}
+#pipeline .tech-architecture figcaption {
+  display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:5px 12px;
+  margin-bottom:clamp(12px,1.65vh,20px); font-size:clamp(15px,1.12vw,21px); font-weight:620;
+}
+#pipeline .tech-architecture figcaption a, #pipeline .tech-verification a {
+  color:#48698f; font-size:.88em; font-weight:400; text-underline-offset:3px;
+}
+#pipeline .tech-nodes {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--connector);
+  margin:0; padding:0; list-style:none;
+}
+#pipeline .tech-nodes li {
+  position:relative; padding:clamp(14px,1.32vw,25px);
+  border:1px solid #ccd9e9; border-radius:14px; background:#fff;
+}
+#pipeline .tech-nodes li:nth-child(2) { border-color:#adc6e5; background:#eaf2fc; }
+#pipeline .tech-nodes li:nth-child(3) { border-color:#c3d9d5; background:#edf5f3; }
+#pipeline .tech-nodes li:not(:last-child)::after {
+  content:"→"; position:absolute; left:100%; top:50%; transform:translateY(-50%); width:calc(var(--connector) + 2px);
+  color:#6886a8; font-size:clamp(20px,1.65vw,30px); text-align:center;
+}
+#pipeline .tech-nodes h2 { color:#334f70; font-size:clamp(20px,1.55vw,29px); line-height:1.2; }
+#pipeline .tech-nodes li:nth-child(3) h2 { color:#35655e; }
+#pipeline .tech-nodes strong { display:block; margin:9px 0 4px; font-size:clamp(15px,1.12vw,21px); }
+#pipeline .tech-nodes p, #pipeline .tech-delivery p {
+  color:var(--body); font-size:clamp(14px,1.04vw,19px); line-height:1.55;
+}
+#pipeline .tech-return {
+  position:relative; width:calc((100% + var(--connector)) * 2 / 3); height:24px; margin:0 auto 9px;
+  border:solid #8ba6bf; border-width:0 1px 1px; border-radius:0 0 8px 8px; text-align:center;
+}
+#pipeline .tech-return::before {
+  content:""; position:absolute; top:1px; left:-4px; width:6px; height:6px;
+  border:solid #728eaa; border-width:1.5px 1.5px 0 0; transform:rotate(-45deg);
+}
+#pipeline .tech-return span {
+  position:relative; top:calc(100% - .78em); padding:0 10px;
+  color:#436484; background:#f9fbfe; font-size:clamp(13px,.97vw,17px); line-height:1.5;
+}
+#pipeline .tech-case {
+  display:grid; grid-template-columns:minmax(0,.93fr) minmax(0,1.25fr); align-items:center;
+  gap:clamp(16px,2.25vw,40px); padding:clamp(13px,1.3vw,23px) clamp(17px,1.65vw,30px);
+  background:#edf1f8; border-left:3px solid #7e9dc0; border-radius:2px 13px 13px 2px;
+}
+#pipeline .tech-case h2 { font-size:clamp(13px,.98vw,17px); font-weight:550; }
+#pipeline .tech-case blockquote { margin:7px 0 0; font-size:clamp(16px,1.25vw,23px); font-weight:560; line-height:1.48; }
+#pipeline .tech-delivery p + p { margin-top:5px; }
+#pipeline .tech-delivery b { color:#2f557b; margin-right:.35em; }
+#pipeline .tech-verification { display:grid; gap:6px; padding:0 2px; }
+#pipeline .tech-verification p { display:grid; grid-template-columns:max-content 1fr; align-items:baseline; gap:12px; color:var(--body); font-size:clamp(13px,.98vw,17px); line-height:1.45; }
+#pipeline .tech-verification strong { color:#315568; }
+@media(min-width:801px) and (max-height:740px) {
+  #pipeline .tech-page { --section-gap:11px; }
+  #pipeline .tech-architecture { padding:14px 17px; }
+  #pipeline .tech-nodes li { padding:12px 15px; }
+  #pipeline .tech-case { padding:12px 16px; }
+}
+@media(max-width:800px) {
+  #pipeline h1 { font-size:clamp(29px,5.3vw,39px); }
+  #pipeline .tech-page { gap:14px; }
+  #pipeline .tech-nodes { grid-template-columns:1fr; gap:22px; }
+  #pipeline .tech-nodes li:not(:last-child)::after {
+    content:"↓"; top:100%; left:50%; width:auto; height:22px; line-height:22px; transform:translateX(-50%);
+  }
+  #pipeline .tech-return { width:auto; height:auto; margin:11px 0 0; border:0; text-align:left; }
+  #pipeline .tech-return::before { display:none; }
+  #pipeline .tech-return span { position:static; padding:0; background:transparent; }
+  #pipeline .tech-return span::before { content:"↩ "; }
+  #pipeline .tech-case { grid-template-columns:1fr; gap:10px; }
+  #pipeline .tech-verification p { gap:8px; }
+}
