@@ -177,67 +177,66 @@ body.show-controls .slide-controls, .slide-controls:hover, .slide-controls:focus
 
 
 
-/* P2 与 P3 的并列资料共用列宽、标题基线、数值字号和来源栏。 */
+/* 调研跨页：两项主要发现并排，补充数据在页底单独成组。 */
 .study-slide { font-family: "Microsoft YaHei","Noto Sans SC",sans-serif; }
 .study-slide h2 {
-  position: absolute; left: 114px; top: 60px; margin: 0;
-  color: var(--cream); font-size: 83px; line-height: 1.18; font-weight: 900; letter-spacing: -3px;
+  position: absolute; left: 113px; top: 60px; margin: 0; color: var(--cream);
+  font-size: 83px; font-weight: 900; line-height: 1.18; letter-spacing: -3px;
 }
-.study-slide .study-columns {
-  position: absolute; inset: 213px 76px 77px; padding: 40px 42px 30px;
-  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 92px;
-  background: rgb(249 248 227 / 95%); color: var(--ink);
-  font-variant-numeric: lining-nums tabular-nums;
+.study-slide :where(h3,p,ul,li) { margin: 0; padding: 0; }
+.study-columns {
+  position: absolute; inset: 226px 118px auto; height: 490px;
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 144px;
 }
-.study-columns::before {
-  content: ""; position: absolute; left: 50%; top: 40px; bottom: 30px;
-  width: 1px; background: #b6c3ab;
+.study-fact {
+  --type-color: #fff5d9;
+  min-width: 0; position: relative; color: var(--type-color); display: flex;
+  flex-direction: column; align-items: start;
 }
-.study-columns :where(h3,p,dl,dd,ul,li) { margin: 0; padding: 0; }
-.study-columns > :is(.cohort,.services,.scale) {
-  min-width: 0; display: flex; flex-direction: column; align-items: stretch;
+.study-fact + .study-fact { --type-color: #102e28; }
+.fact-heading { width: 100%; }
+.fact-heading .stage-name { margin-bottom: 9px; font-size: 29px; line-height: 1.24; font-weight: 580; letter-spacing: 1px; }
+.fact-heading h3 { font-size: 51px; line-height: 1.24; font-weight: 750; letter-spacing: -1.8px; }
+.fact-number {
+  display: flex; align-items: baseline; margin: 21px 0 9px -5px;
+  font: 680 143px/1.08 "Segoe UI", "Microsoft YaHei", sans-serif;
+  font-variant-numeric: lining-nums tabular-nums; letter-spacing: -7px;
 }
-.study-columns .stage-name { color: #456452; font-size: 32px; line-height: 1.25; font-weight: 660; }
-.study-columns h3 {
-  padding-bottom: 23px; border-bottom: 2px solid #628572;
-  font-size: 46px; line-height: 1.25; font-weight: 760; letter-spacing: -1.4px;
-}
-.persona .study-columns h3 { margin-top: 13px; }
-.study-columns .concerns { list-style: none; margin-top: 26px; }
-.study-columns .concerns li { margin-bottom: 25px; }
-.study-columns .bar-caption {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 15px;
-  font-size: 33px; line-height: 1.25; font-weight: 550;
-}
-.study-columns .bar-caption strong, .study-columns dl dd {
-  font-family: inherit; font-size: 47px; line-height: 1.1;
-  font-weight: 750; letter-spacing: -1px; white-space: nowrap;
-}
-.study-columns .bar-track {
-  display: block; height: 7px; margin-top: 10px; background: #c9d4bf;
-}
-.study-columns .bar-track::before {
-  content: ""; display: block; width: var(--share); height: 100%;
-  background: #537d69; transform-origin: left center;
-}
-.study-columns dl > div {
-  display: flex; min-height: 109px; gap: 12px; justify-content: space-between; align-items: center;
-  border-bottom: 1px solid #b9c6b0;
-}
-.study-columns dt { font-size: 33px; line-height: 1.25; font-weight: 550; }
-.study-columns dd span {
-  display: inline-block; margin-left: 10px; font-size: 26px; letter-spacing: 0; font-weight: 620;
-}
-.services dd span { min-width: 105px; }
-.study-columns .market-coverage { margin-top: 25px; font-size: 31px; line-height: 1.45; color: #3c594a; }
-.study-columns .citation {
-  margin-top: auto; min-height: 70px; padding-top: 17px; border-top: 1px solid #a4b59d;
-  font-size: 23px; line-height: 1.43; color: #395344;
-}
-.study-columns a { color: inherit; text-decoration: none; }
-.study-columns a:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: .18em; }
-.study-columns a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.fact-number .unit { margin-left: 8px; font-size: 62px; font-weight: 650; letter-spacing: -2px; }
+.routes .fact-number .unit { margin-left: 18px; font-size: 47px; letter-spacing: -1px; }
+.fact-caption { max-width: 100%; font-size: 36px; line-height: 1.37; font-weight: 560; }
+.study-fact .citation { position: absolute; bottom: 0; font-size: 23px; line-height: 1.48; font-weight: 450; }
+.study-fact + .study-fact .citation { color: #03130d; }
+.study-slide a { color: inherit; text-decoration: none; }
+.study-slide a:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: .18em; }
+.study-slide a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .evidence-dialog :focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
+.routes .study-columns { top: 252px; height: 464px; }
+.routes .fact-number { margin-top: 28px; }
+.study-detail {
+  position: absolute; left: 118px; right: 118px; top: 785px;
+  display: grid; grid-template-columns: 250px minmax(0,1fr); align-items: start;
+  column-gap: 30px; padding-top: 37px; color: var(--cream);
+}
+.study-detail::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg,#b0c3a1,#4b6951);
+}
+.study-detail h3 { margin-top: 10px; font-size: 30px; line-height: 1.3; font-weight: 620; }
+.study-detail ul {
+  list-style: none; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 35px;
+}
+.study-detail li { min-width: 0; }
+.study-detail li:nth-child(n+2) { color: #06140e; }
+.detail-number {
+  display: block; font: 680 50px/1.16 "Segoe UI","Microsoft YaHei",sans-serif;
+  letter-spacing: -1.6px; font-variant-numeric: lining-nums tabular-nums;
+}
+.detail-number span { margin-left: 5px; font-size: 27px; font-weight: 640; letter-spacing: 0; }
+.detail-caption { display: block; margin-top: 11px; font-size: 29px; font-weight: 550; line-height: 1.36; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .study-slide.active .fact-number { animation: study-type-in .42s cubic-bezier(.2,.74,.25,1) backwards; }
+}
 
 
 
@@ -466,12 +465,7 @@ body.show-controls .slide-controls, .slide-controls:hover, .slide-controls:focus
   .deck-stage { overflow: visible; }
   .deck-controls, .evidence-dialog { display: none !important; }
 }
-@media screen and (prefers-reduced-motion: no-preference) {
-  .routes.active .study-columns dl > div { animation: ink-land .38s cubic-bezier(.24,.72,.25,1) both; }
-  .routes.active .study-columns dl > div:nth-child(2) { animation-delay: .07s; }
-  .routes.active .study-columns dl > div:nth-child(3) { animation-delay: .14s; }
-  .routes.active .study-columns dl > div:nth-child(4) { animation-delay: .21s; }
-}
+
 
 
 
@@ -524,13 +518,11 @@ body.show-controls .slide-controls, .slide-controls:hover, .slide-controls:focus
   white-space: normal;
   text-wrap: balance;
 }
-@keyframes study-bar-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes study-type-in {
   from { transform: translateY(20px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .persona.active .bar-track::before { animation: study-bar-in .62s cubic-bezier(.22,.75,.24,1) both; }
   .pa-comparison.active .pa-screens {
     animation: study-type-in .52s cubic-bezier(.22,.75,.24,1) both;
   }
@@ -1037,48 +1029,52 @@ body.show-controls .slide-controls, .slide-controls:hover, .slide-controls:focus
 <section class="slide study-slide persona" aria-labelledby="persona-title" aria-hidden="true" data-notes="persona-notes">
   <h2 id="persona-title">大学生迷茫是普遍情况</h2>
   <div class="study-columns">
-  <article class="cohort freshmen" aria-labelledby="freshman-question">
-    <p class="stage-name">大一新生</p>
-    <h3 id="freshman-question">我该为未来准备什么？</h3>
-    <ul class="concerns" aria-label="受访大一学生遇到的四项困惑">
-        <li style="--share:45.4%"><span class="bar-caption"><span>不了解就业方向和岗位</span><strong>45.4%</strong></span><span class="bar-track" aria-hidden="true"></span></li>
-        <li style="--share:37.2%"><span class="bar-caption"><span>不知道该重点培养哪些技能</span><strong>37.2%</strong></span><span class="bar-track" aria-hidden="true"></span></li>
-        <li style="--share:34.0%"><span class="bar-caption"><span>不确定何时参加实习</span><strong>34.0%</strong></span><span class="bar-track" aria-hidden="true"></span></li>
-        <li style="--share:32.9%"><span class="bar-caption"><span>跟不上课程学习进度</span><strong>32.9%</strong></span><span class="bar-track" aria-hidden="true"></span></li>
-    </ul>
-    <p class="citation"><a href="https://zqb.cyol.com/pc/content/202609/24/content_431170.html" target="_blank" rel="noopener">中国青年报社社会调查中心 × 问卷网<br>1,334 名大一学生 · 2026 年 9 月 24 日</a></p>
-  </article>
-  <article class="cohort seniors" aria-labelledby="senior-question">
-    <p class="stage-name">大四毕业生</p>
-    <h3 id="senior-question">哪些岗位适合我？</h3>
-    <ul class="concerns" aria-label="受访本科毕业生的求职目标">
-      <li style="--share:40.06%"><span class="bar-caption"><span>受访本科毕业生仍没有明确求职目标</span><strong>40.06%</strong></span><span class="bar-track" aria-hidden="true"></span></li>
-    </ul>
-    <p class="citation"><a href="https://jzxy.nhjcxy.edu.cn/rootfiles/2024/06/24/1720408731127577-1720408731308068.pdf#page=8" target="_blank" rel="noopener">猎聘《高校毕业生就业数据报告》<br>第 7 页 · 本科毕业生求职目标调查</a></p>
-  </article>
+    <article class="study-fact" aria-labelledby="persona-fact-1">
+      <header class="fact-heading"><p class="stage-name">大一新生</p><h3 id="persona-fact-1">我该为未来准备什么？</h3></header>
+      <p class="fact-number">45.4<span class="unit">%</span></p>
+      <p class="fact-caption">不了解就业方向和岗位</p>
+      <footer class="citation"><a href="https://zqb.cyol.com/pc/content/202609/24/content_431170.html" target="_blank" rel="noopener">中国青年报社社会调查中心 × 问卷网<br>1,334 名大一学生 · 2026 年 9 月 24 日</a></footer>
+    </article>
+    <article class="study-fact" aria-labelledby="persona-fact-2">
+      <header class="fact-heading"><p class="stage-name">大四毕业生</p><h3 id="persona-fact-2">哪些岗位适合我？</h3></header>
+      <p class="fact-number">40.06<span class="unit">%</span></p>
+      <p class="fact-caption">受访本科毕业生仍没有明确求职目标</p>
+      <footer class="citation"><a href="https://jzxy.nhjcxy.edu.cn/rootfiles/2024/06/24/1720408731127577-1720408731308068.pdf#page=8" target="_blank" rel="noopener">猎聘《高校毕业生就业数据报告》<br>第 7 页 · 本科毕业生求职目标调查</a></footer>
+    </article>
   </div>
+  <aside class="study-detail" aria-labelledby="persona-detail">
+    <h3 id="persona-detail">新生的其他困惑</h3>
+    <ul>
+      <li><strong class="detail-number">37.2<span>%</span></strong><span class="detail-caption">不知道该重点培养哪些技能</span></li>
+      <li><strong class="detail-number">34.0<span>%</span></strong><span class="detail-caption">不确定何时参加实习</span></li>
+      <li><strong class="detail-number">32.9<span>%</span></strong><span class="detail-caption">跟不上课程学习进度</span></li>
+    </ul>
+  </aside>
 </section>
 <section class="slide study-slide routes" aria-labelledby="routes-title" aria-hidden="true" data-notes="routes-notes">
   <h2 id="routes-title">大学生为焦虑付出的费用</h2>
   <div class="study-columns">
-  <div class="services">
-    <h3>学业规划服务怎么收费？</h3>
-    <dl>
-      <div><dt>选专业方向，规划实习</dt><dd>299<span>元／次</span></dd></div>
-      <div><dt>一对一选考研目标院校</dt><dd>599<span>元／小时</span></dd></div>
-      <div><dt>大一学业跟进，每月反馈</dt><dd>25,800<span>元／年</span></dd></div>
-      <div><dt>学业规划、竞赛与升学辅导</dt><dd>148,000<span>元／四年</span></dd></div>
-    </dl>
-    <footer class="citation">报价来源<br><a href="https://zhiyezixun.com/#pricing" target="_blank" rel="noopener">职业咨询网</a>、<a href="https://kaoyan.koolearn.com/20260522/1935040.html" target="_blank" rel="noopener">新东方在线</a>、<a href="https://v.gaodun.com/course-detail?courseId=100938&amp;rightsActivityId=102" target="_blank" rel="noopener">高顿网校</a>、<a href="https://www.gaokaozhiyuanyun.com/fangao/college.html" target="_blank" rel="noopener">梵高教育</a></footer>
+    <article class="study-fact" aria-labelledby="routes-fact-1">
+      <header class="fact-heading"><h3 id="routes-fact-1">学业规划服务怎么收费？</h3></header>
+      <p class="fact-number">299<span class="unit">元／次</span></p>
+      <p class="fact-caption">选专业方向，规划实习</p>
+      <footer class="citation">报价来源<br><a href="https://zhiyezixun.com/#pricing" target="_blank" rel="noopener">职业咨询网</a>、<a href="https://kaoyan.koolearn.com/20260522/1935040.html" target="_blank" rel="noopener">新东方在线</a>、<a href="https://v.gaodun.com/course-detail?courseId=100938&amp;rightsActivityId=102" target="_blank" rel="noopener">高顿网校</a>、<a href="https://www.gaokaozhiyuanyun.com/fangao/college.html" target="_blank" rel="noopener">梵高教育</a></footer>
+    </article>
+    <article class="study-fact" aria-labelledby="routes-fact-2">
+      <header class="fact-heading"><h3 id="routes-fact-2">中国大学生学业规划市场规模</h3></header>
+      <p class="fact-number">323.3<span class="unit">亿元</span></p>
+      <p class="fact-caption">含就业、考研、留学和考公培训</p>
+      <footer class="citation">市场规模来源<br><a href="https://www.frostchina.com/content/insight/detail/66cd34e8a2c7c94b2e9debfc" target="_blank" rel="noopener">沙利文测算，《中国大学生学习与成长白皮书》第 27 页</a></footer>
+    </article>
   </div>
-  <div class="scale">
-    <h3>中国大学生学业规划市场规模</h3>
-    <dl><div><dt>沙利文测算</dt><dd>323.3<span>亿元</span></dd></div></dl>
-    <p class="market-coverage">含就业、考研、留学和考公培训</p>
-    <footer class="citation">市场规模来源<br><a href="https://www.frostchina.com/content/insight/detail/66cd34e8a2c7c94b2e9debfc" target="_blank" rel="noopener">沙利文测算，《中国大学生学习与成长白皮书》第 27 页</a></footer>
-  </div>
-  </div>
-
+  <aside class="study-detail" aria-labelledby="routes-detail">
+    <h3 id="routes-detail">其他服务报价</h3>
+    <ul>
+      <li><strong class="detail-number">599<span>元／小时</span></strong><span class="detail-caption">一对一选考研目标院校</span></li>
+      <li><strong class="detail-number">25,800<span>元／年</span></strong><span class="detail-caption">大一学业跟进，每月反馈</span></li>
+      <li><strong class="detail-number">148,000<span>元／四年</span></strong><span class="detail-caption">学业规划、竞赛与升学辅导</span></li>
+    </ul>
+  </aside>
 </section>
 <section class="slide pa-comparison" aria-labelledby="pa-title" aria-hidden="true">
   <h2 id="pa-title"><span>AI时代</span><span>大学生的焦虑</span><span>能解决吗？</span></h2>
