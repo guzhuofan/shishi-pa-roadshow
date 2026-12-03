@@ -301,10 +301,9 @@ body.show-controls .slide-controls, .slide-controls:hover, .slide-controls:focus
 .referral-result dt { font-size: 37px; line-height: 1.38; font-weight: 620; }
 .referral-result dd { margin: 0; color: var(--lime); font: 700 94px/1 Arial, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -4px; }
 .referral-result dd small { margin-left: 3px; font-size: .59em; letter-spacing: 0; }
-.referral-result::after { content: ""; grid-column: 1 / -1; height: 10px; background: #41665c; box-shadow: inset 0 10px var(--lime); clip-path: none; }
-.referral-result { position: relative; }
-.referral-result::after { background: #41665c; box-shadow: none; }
-.referral-result::before { content: ""; position: absolute; z-index: 1; bottom: 0; left: 0; height: 10px; width: var(--share); background: var(--lime); }
+.referral-result::before, .referral-result::after { content: ""; grid-area: 2 / 1 / 3 / -1; height: 10px; }
+.referral-result::before { background: #41665c; }
+.referral-result::after { width: var(--share); background: var(--lime); }
 .referral-case .referral-source { margin-top: 42px; color: var(--celadon); font-size: 22px; line-height: 1.45; }
 .referral-source a { color: inherit; text-underline-offset: 4px; }
 .share-journey { padding-left: 64px; border-left: 2px solid #52766a; }
@@ -531,7 +530,7 @@ body.show-controls .slide-controls, .slide-controls:hover, .slide-controls:focus
 <dialog id="referral-notes" class="evidence-dialog" aria-labelledby="referral-notes-title">
   <header class="evidence-head"><h2 id="referral-notes-title">校园推广 · 演讲备注</h2><form method="dialog"><button type="submit" autofocus>返回路演</button></form></header>
   <div class="evidence-content">
-    <p>遇到喜欢的产品，多数受访大学生愿意把它安利给亲朋好友。这份调查还问了大家怎么买：超过六成的受访者更愿意选身边人都在用或推荐的品牌。回到小O，他就有一个很自然的推荐机会。</p>
+    <p>遇到喜欢的产品，多数受访大学生愿意把它安利给亲朋好友。再看买东西的时候，超过六成的受访者更愿意选身边人都在用或推荐的品牌。</p>
     <p>回到小O的宿舍。室友也在准备秋招，小O就把时时分享给他。室友创建第一个任务，比如“帮我准备周五的后端面试”，这时我们给小O发一张重置券。我们把奖励放在创建任务这一步，希望被邀请来的同学真的用上时时。</p>
     <h3>调研出处与题意</h3>
     <p>央视市场研究（CTR）与创意星球联合发布《青年榜·2022大学生媒介与消费趋势研究》。发布方说明，整份研究基于 3,000 余份调研数据。第 8 页以受访大学生消费者总体为基数。</p>
