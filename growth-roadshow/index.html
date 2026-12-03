@@ -290,19 +290,18 @@ body.show-controls .slide-controls, .slide-controls:hover, .slide-controls:focus
 }
 .mentor-intro strong { color: var(--lime); font-weight: 900; }
 
-/* === 小O的秋招与商业化设想 === */
-.business-model { padding: 108px 126px; }
-.business-model :where(h2, h3, p) { margin: 0; }
-.business-model .business-label { color: var(--celadon); font-size: 32px; font-weight: 600; }
-.business-model h2 { margin-top: 39px; font-size: 91px; line-height: 1.22; font-weight: 800; }
-.business-model .offers {
-  display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 96px;
-  margin-top: 136px; padding-top: 45px; border-top: 2px solid #75978a;
+/* === 校园运营：同学推荐与任务奖励 === */
+.campus-referral { padding: 132px 126px; }
+.campus-referral .referral-label { margin: 0; color: var(--celadon); font-size: 32px; font-weight: 600; }
+.campus-referral h2 { margin: 47px 0 0; font-size: 106px; line-height: 1.27; font-weight: 800; }
+.campus-referral .referral-steps {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 32px;
+  margin: 128px 0 0; padding: 0; list-style: none;
+  font-size: 49px; line-height: 1.35; font-weight: 650;
 }
-.business-model .terms { color: var(--celadon); font-size: 33px; font-weight: 600; }
-.business-model h3 { margin: 23px 0 31px; font-size: 66px; line-height: 1.25; }
-.business-model .paid h3 { color: var(--lime); }
-.business-model .benefits { font-size: 38px; line-height: 1.65; }
+.referral-steps li { display: flex; align-items: baseline; gap: 40px; }
+.referral-steps .arrow { color: var(--celadon); font-weight: 500; }
+.referral-steps strong { color: var(--lime); font-weight: 800; }
 
 
 /* 大学四年。所有手机使用同一块 390 × 700 的逻辑屏幕。 */
@@ -488,29 +487,21 @@ body.show-controls .slide-controls, .slide-controls:hover, .slide-controls:focus
     </div>
   </figure>
 </section>
-<section class="slide business-model" aria-labelledby="business-title" aria-hidden="true" data-notes="business-notes">
-  <p class="business-label">商业化设想</p>
-  <h2 id="business-title">到了秋招，小O会为什么付费？</h2>
-  <div class="offers">
-    <div>
-      <p class="terms">日常免费使用</p>
-      <h3>规划与记录</h3>
-      <p class="benefits">排好这周的计划，回顾完成情况，<br>留下自己做过的项目和作品。</p>
-    </div>
-    <div class="paid">
-      <p class="terms">一个秋招季，一次付费</p>
-      <h3>秋招求职包</h3>
-      <p class="benefits">筛选匹配的岗位，用项目经历改简历，<br>再针对岗位要求练面试、做复盘。</p>
-    </div>
-  </div>
+<section class="slide campus-referral" aria-labelledby="referral-title" aria-hidden="true" data-notes="referral-notes">
+  <p class="referral-label">校园推荐裂变</p>
+  <h2 id="referral-title">这么好用的大学生PA<br>怎么让大家都用上？</h2>
+  <ol class="referral-steps">
+    <li>把时时推荐给同学</li>
+    <li><span class="arrow" aria-hidden="true">→</span>新用户创建首个任务</li>
+    <li><span class="arrow" aria-hidden="true">→</span><strong>推荐人获得重置券</strong></li>
+  </ol>
 </section>
 </div></main>
-<dialog id="business-notes" class="evidence-dialog" aria-labelledby="business-notes-title">
-  <header class="evidence-head"><h2 id="business-notes-title">商业化设想 · 演讲备注</h2><form method="dialog"><button type="submit" autofocus>返回路演</button></form></header>
+<dialog id="referral-notes" class="evidence-dialog" aria-labelledby="referral-notes-title">
+  <header class="evidence-head"><h2 id="referral-notes-title">校园推荐裂变 · 演讲备注</h2><form method="dialog"><button type="submit" autofocus>返回路演</button></form></header>
   <div class="evidence-content">
-    <p>小O在大一排计划、大二留下选课工具的代码，这些日常功能我们打算免费提供。我们想先在秋招试一种收费方式：由学生按一个秋招季，一次购买求职包。</p>
-    <p>比如小O准备投业务后端岗，时时能用他写过的接口和测试用例帮他改简历，还能拿大三那道没答好的排课题陪他练面试。他付费买的是这一轮从选岗到面试的具体帮助，而前几年的积累让这份帮助更适合他。</p>
-    <p>我们会先邀请正在秋招的学生用自己的目标岗位试用，再做小规模付费测试。结合实际购买率和每位用户的服务成本确定价格。</p>
+    <p>这么好用的大学生PA，怎么让大家都用上？我们想从同学之间的推荐做起。比如小O用时时准备秋招，室友也在准备面试，他就可以把时时推荐给室友。</p>
+    <p>等室友在时时里创建第一个任务，比如“准备周五的后端面试”，我们就送小O一张重置券。这样，小O的推荐也帮室友迈出了准备面试的第一步。</p>
   </div>
 </dialog>
 <dialog id="mentor-notes" class="evidence-dialog" aria-labelledby="mentor-notes-title">
