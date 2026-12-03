@@ -295,12 +295,17 @@ body.show-controls .slide-controls, .slide-controls:hover, .slide-controls:focus
 .campus-referral h2 { position: absolute; top: 91px; left: 116px; font-size: 81px; line-height: 1.23; font-weight: 800; }
 .referral-study { position: absolute; top: 275px; left: 118px; width: 1060px; }
 .referral-study figcaption, .referral-invite h3 { font-size: 45px; line-height: 1.3; font-weight: 700; }
-.referral-study svg { display: block; width: 100%; height: auto; margin-top: 26px; }
-.referral-study .chart-unit, .referral-study .chart-tick { fill: var(--celadon); font-size: 26px; }
+.referral-plot { position: relative; width: 100%; aspect-ratio: 1080 / 495; margin-top: 26px; }
+.referral-plot svg { display: block; width: 100%; height: 100%; }
+.referral-plot span { position: absolute; line-height: 1; white-space: nowrap; pointer-events: none; }
+.referral-plot .align-start { transform: translateY(-83%); }
+.referral-plot .align-end { transform: translate(-100%, -83%); }
+.referral-plot .align-middle { transform: translate(-50%, -83%); }
+.referral-study .chart-unit, .referral-study .chart-tick { color: var(--celadon); font-size: 26px; }
 .referral-study .chart-grid { stroke: #66897f; stroke-width: 1.5; }
 .referral-study .usage-line { fill: none; stroke: var(--lime); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
 .referral-study .chart-dot { fill: var(--lime); stroke: var(--ink); stroke-width: 3; }
-.referral-study .chart-value { fill: var(--cream); font-size: 34px; font-weight: 750; }
+.referral-study .chart-value { color: var(--cream); font-size: 34px; font-weight: 750; }
 .referral-study .chart-credit { margin-top: 22px; color: var(--celadon); font-size: 24px; }
 .chart-credit a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .referral-invite { position: absolute; top: 275px; right: 118px; width: 524px; }
@@ -505,25 +510,34 @@ body.show-controls .slide-controls, .slide-controls:hover, .slide-controls:focus
   <h2 id="referral-title">这么好用的大学生PA怎么让大家都用上？</h2>
   <figure class="referral-study">
     <figcaption>加州大学尔湾分校学生社区</figcaption>
+    <div class="referral-plot">
     <svg viewBox="0 0 1080 495" role="img" aria-labelledby="ref-chart-title ref-chart-desc">
       <title id="ref-chart-title">观察前六周，累计收发过站内消息的学生人数</title>
       <desc id="ref-chart-desc">第1至第6周末分别为104、427、794、1056、1229和1454人。折线连接逐日去重累计值。</desc>
-      <text class="chart-unit" x="0" y="32">累计收发过站内消息的学生（人）</text>
-      <line class="chart-grid" x1="100" x2="1000" y1="410.0" y2="410.0"/><text class="chart-tick" x="82" y="418.0" text-anchor="end">0</text>
-      <line class="chart-grid" x1="100" x2="1000" y1="301.3" y2="301.3"/><text class="chart-tick" x="82" y="309.3" text-anchor="end">500</text>
-      <line class="chart-grid" x1="100" x2="1000" y1="192.5" y2="192.5"/><text class="chart-tick" x="82" y="200.5" text-anchor="end">1,000</text>
-      <line class="chart-grid" x1="100" x2="1000" y1="83.8" y2="83.8"/><text class="chart-tick" x="82" y="91.8" text-anchor="end">1,500</text>
+      <line class="chart-grid" x1="100" x2="1000" y1="410.0" y2="410.0"/>
+      <line class="chart-grid" x1="100" x2="1000" y1="301.3" y2="301.3"/>
+      <line class="chart-grid" x1="100" x2="1000" y1="192.5" y2="192.5"/>
+      <line class="chart-grid" x1="100" x2="1000" y1="83.8" y2="83.8"/>
       <polyline class="usage-line" points="121.4,409.6 142.9,409.1 164.3,409.1 185.7,409.1 207.1,404.6 228.6,401.1 250.0,387.4 271.4,378.2 292.9,365.4 314.3,357.4 335.7,347.6 357.1,335.8 378.6,326.7 400.0,317.1 421.4,300.2 442.9,290.6 464.3,285.6 485.7,277.1 507.1,259.9 528.6,248.4 550.0,237.3 571.4,225.3 592.9,211.4 614.3,203.8 635.7,196.6 657.1,194.7 678.6,186.6 700.0,180.3 721.4,179.4 742.9,173.8 764.3,169.2 785.7,166.8 807.1,157.5 828.6,151.2 850.0,142.7 871.4,134.4 892.9,127.0 914.3,122.2 935.7,117.0 957.1,109.2 978.6,101.8 1000.0,93.8"/>
-      <circle class="chart-dot" cx="250.0" cy="387.4" r="8"/><text class="chart-value" x="254.0" y="360.4" text-anchor="start">104</text>
-      <circle class="chart-dot" cx="700.0" cy="180.3" r="8"/><text class="chart-value" x="695.0" y="153.3" text-anchor="end">1,056</text>
-      <circle class="chart-dot" cx="1000.0" cy="93.8" r="8"/><text class="chart-value" x="1000.0" y="66.8" text-anchor="end">1,454</text>
-      <text class="chart-tick" x="250.0" y="465" text-anchor="middle">第1周</text>
-      <text class="chart-tick" x="400.0" y="465" text-anchor="middle">第2周</text>
-      <text class="chart-tick" x="550.0" y="465" text-anchor="middle">第3周</text>
-      <text class="chart-tick" x="700.0" y="465" text-anchor="middle">第4周</text>
-      <text class="chart-tick" x="850.0" y="465" text-anchor="middle">第5周</text>
-      <text class="chart-tick" x="1000.0" y="465" text-anchor="middle">第6周</text>
+      <circle class="chart-dot" cx="250.0" cy="387.4" r="8"/>
+      <circle class="chart-dot" cx="700.0" cy="180.3" r="8"/>
+      <circle class="chart-dot" cx="1000.0" cy="93.8" r="8"/>
     </svg>
+      <span class="chart-unit align-start" style="left:0.000%;top:6.465%">累计收发过站内消息的学生（人）</span>
+      <span class="chart-tick align-end" style="left:7.593%;top:84.444%">0</span>
+      <span class="chart-tick align-end" style="left:7.593%;top:62.485%">500</span>
+      <span class="chart-tick align-end" style="left:7.593%;top:40.505%">1,000</span>
+      <span class="chart-tick align-end" style="left:7.593%;top:18.545%">1,500</span>
+      <span class="chart-value align-start" style="left:23.519%;top:72.808%">104</span>
+      <span class="chart-value align-end" style="left:64.352%;top:30.970%">1,056</span>
+      <span class="chart-value align-end" style="left:92.593%;top:13.495%">1,454</span>
+      <span class="chart-tick align-middle" style="left:23.148%;top:93.939%">第1周</span>
+      <span class="chart-tick align-middle" style="left:37.037%;top:93.939%">第2周</span>
+      <span class="chart-tick align-middle" style="left:50.926%;top:93.939%">第3周</span>
+      <span class="chart-tick align-middle" style="left:64.815%;top:93.939%">第4周</span>
+      <span class="chart-tick align-middle" style="left:78.704%;top:93.939%">第5周</span>
+      <span class="chart-tick align-middle" style="left:92.593%;top:93.939%">第6周</span>
+    </div>
     <p class="chart-credit">2004 年观测 · <a href="https://snap.stanford.edu/data/CollegeMsg.html" target="_blank" rel="noopener">Stanford SNAP 公开数据</a> ／ <a href="https://sites.stat.columbia.edu/gelman/stuff_for_blog/panzarasa.pdf#page=9" target="_blank" rel="noopener">研究原图 1(a)</a></p>
   </figure>
   <div class="referral-invite">
