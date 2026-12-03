@@ -135,7 +135,7 @@ svg {
 
 /* === Campus poster === */
 .deck-stage{transition:none!important}
-:root{--ink:#143e39;--cream:#fff5d9;--celadon:#b5d6bb;--lime:#d4dd85;--slide-bg:linear-gradient(70deg, var(--ink) 11%, var(--lime) 100%);--stage-bg:#101c1a;font-family:"Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+:root{--ink:#143e39;--cream:#fff5d9;--celadon:#b5d6bb;--lime:#d4dd85;--gradient-end:#6a994e;--slide-bg:linear-gradient(70deg, var(--ink) 11%, #355b3e 68%, var(--gradient-end) 100%);--stage-bg:#101c1a;font-family:"Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box}.slide{isolation:isolate;color:var(--cream);background:var(--slide-bg)}
 .poster-title{position:absolute;z-index:3;left:116px;top:299px;margin:0;font-weight:900;font-size:261px;line-height:1.14;letter-spacing:-21px;}
 .category{position:absolute;z-index:2;left:132px;top:156px;display:flex;align-items:center;gap:30px;color:var(--celadon);font-size:37px;letter-spacing:6px;font-weight:620}
@@ -1075,30 +1075,16 @@ body.show-controls .slide-controls, .slide-controls:hover, .slide-controls:focus
   }
 }
 
-/* 浅色区域使用深墨色文字；交互内容保留原有的前后景层次。 */
+/* 深绿渐变上的标签与说明统一使用浅色。 */
 .persona .concerns li:first-child strong,
 .price-question strong, .mentor-closing .closing-focus,
-.campus-referral .referral-result:first-child dd { color: #fff4cd; }
-.campus-referral h2 span { color: #0c2822; }
+.campus-referral .referral-result dd { color: #fff4cd; }
 .routes dd span { font-size: 29px; font-weight: 700; }
-.routes .scale .market-coverage { color: #071d18; }
 .campus-referral .referral-result dt { font-weight: 700; }
-.pa-comparison .pa-screens figure:nth-child(2) figcaption { color: #01120c; }
-.routes .scale { border-top-color: var(--ink); }
-.routes .scale :is(h3,.market-total) { color: #102e27; }
 .routes dd span, .routes .evidence-foot, .persona .freshmen .citation,
-.campus-referral .referral-case .referral-source { color: var(--cream); }
-.campus-referral .referral-result:last-child { color: #102e27; }
-.campus-referral .referral-result:last-child dd { color: inherit; }
-.campus-referral .referral-result:last-child::after { background: var(--ink); }
-.campus-referral .referral-result:last-child::before { background: rgb(20 62 57 / .22); }
-.pa-comparison .pa-screens .pa-name {
-  color: #112e27; border-color: rgb(13 44 37 / .50);
-}
-.pa-comparison .pa-screens figcaption { color: #081f1b; }
-.pa-comparison .pa-screens figure:first-child .pa-name,
-.pa-comparison .pa-screens figure:first-child figcaption { color: var(--cream); }
-.pa-comparison .pa-screens figure:first-child .pa-name { border-color: rgb(255 245 217 / .54); }
+.routes .scale .market-coverage, .campus-referral .referral-case .referral-source { color: var(--cream); }
+.pa-comparison .pa-screens :is(.pa-name, figcaption) { color: var(--cream); }
+.pa-comparison .pa-screens .pa-name { border-color: rgb(255 245 217 / .54); }
 
 .mentor-intro .mentor-copy {
   z-index: 1; inset: 0 auto 0 120px; width: 1040px;
@@ -1152,7 +1138,7 @@ body.show-controls .slide-controls, .slide-controls:hover, .slide-controls:focus
   line-height: 1.3;
 }
 .routes .services h3 { border-bottom-color: var(--celadon); }
-.routes .scale h3 { border-bottom-color: #40604c; }
+.routes .scale h3 { border-bottom-color: var(--celadon); }
 .routes .services dl, .routes .market-body {
   margin: 0;
   border: 0;
