@@ -290,6 +290,29 @@ body.show-controls .slide-controls, .slide-controls:hover, .slide-controls:focus
 }
 .mentor-intro strong { color: var(--lime); font-weight: 900; }
 
+/* === 商业化：先提问，再揭晓价格 === */
+.price-question h2 {
+  position: absolute; top: 50%; left: 118px; right: 118px;
+  transform: translateY(-50%);
+  margin: 0; font-size: 146px; line-height: 1.23; font-weight: 900; letter-spacing: -4px;
+}
+.price-question strong { color: var(--lime); }
+.pricing-options {
+  position: absolute; inset: 226px 118px 160px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 92px; align-items: start;
+}
+.pricing-option { border-top: 2px solid var(--celadon); padding-top: 43px; }
+.pricing-option :where(h2,h3) { margin: 0; font-size: 52px; line-height: 1.25; font-weight: 800; }
+.pricing-amount {
+  display: flex; align-items: baseline; gap: 22px;
+  margin: 35px 0 24px; color: var(--lime); font-size: 150px; line-height: 1.2; font-weight: 900;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.pricing-unit { color: var(--cream); font-size: 49px; font-weight: 680; }
+.pricing-status { color: var(--celadon); font-size: 29px; font-weight: 540; }
+.pricing-detail { margin: 0; color: var(--cream); font-size: 38px; line-height: 1.52; }
+@media print { .pricing-option[hidden] { display: block !important; } }
+
 /* === 校园推广：推荐意愿调查与时时的邀请流程 === */
 .campus-referral :where(h2,h3,p,figure,ol) { margin: 0; }
 .campus-referral h2 { position: absolute; top: 90px; left: 116px; font-size: 80px; line-height: 1.24; font-weight: 800; }
@@ -499,6 +522,23 @@ body.show-controls .slide-controls, .slide-controls:hover, .slide-controls:focus
     </div>
   </figure>
 </section>
+<section class="slide price-question" aria-labelledby="price-question-title" aria-hidden="true">
+  <h2 id="price-question-title">陪了小O四年，<br><strong>一定很贵吧？</strong></h2>
+</section>
+<section class="slide pricing-strategy" id="pricing-slide" aria-labelledby="pricing-title" aria-hidden="true" data-notes="pricing-notes">
+  <div class="pricing-options" aria-live="polite">
+    <article class="pricing-option" aria-labelledby="pricing-title">
+      <h2 id="pricing-title">日常陪跑</h2>
+      <p class="pricing-amount">免费</p>
+      <p class="pricing-detail">排计划、跟进进度、做日常复盘。<br>做过的项目和经历，随时可以翻看。</p>
+    </article>
+    <article class="pricing-option" id="membership-offer" aria-labelledby="membership-title" hidden>
+      <h3 id="membership-title">进阶会员</h3>
+      <p class="pricing-amount">49 <span class="pricing-unit">元/月</span> <small class="pricing-status">拟测试价</small></p>
+      <p class="pricing-detail">把秋招交给时时持续跟进。<br>筛岗位、逐岗改简历、练面试和复盘。</p>
+    </article>
+  </div>
+</section>
 <section class="slide campus-referral" aria-labelledby="referral-title" aria-hidden="true" data-notes="referral-notes">
   <h2 id="referral-title">这么好用的大学生PA怎么让大家都用上？</h2>
   <div class="referral-columns">
@@ -527,6 +567,15 @@ body.show-controls .slide-controls, .slide-controls:hover, .slide-controls:focus
   </div>
 </section>
 </div></main>
+<dialog id="pricing-notes" class="evidence-dialog" aria-labelledby="pricing-notes-title">
+  <header class="evidence-head"><h2 id="pricing-notes-title">定价策略 · 演讲备注</h2><form method="dialog"><button type="submit" autofocus>返回路演</button></form></header>
+  <div class="evidence-content">
+    <p>先亮出日常免费。前面提到，找人长期做规划和跟进，市面上有按年收费的服务。小O从大一开始排计划、记项目、做复盘，这些日常帮助都可以免费用。</p>
+    <p>按下一次翻页键揭晓进阶会员。到了秋招，小O可以按月把这一轮求职准备交给时时持续跟进。49 元/月是我们拟验证的价格。</p>
+    <p>成本备查。按以文字服务为主的用量情景，日常约 7 元/活跃用户月，其中 AI 处理约 4 元，后台运行和余量约 3 元。秋招重度场景约 24–30 元/活跃用户月。调用次数和云资源用量采用预算假设。<a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/" target="_blank" rel="noopener">模型和工具公开计费</a></p>
+    <p>转到校园推广。日常能免费用，同学可以先从手头的一件事开始。接下来看小O怎么把时时推荐给室友。</p>
+  </div>
+</dialog>
 <dialog id="referral-notes" class="evidence-dialog" aria-labelledby="referral-notes-title">
   <header class="evidence-head"><h2 id="referral-notes-title">校园推广 · 演讲备注</h2><form method="dialog"><button type="submit" autofocus>返回路演</button></form></header>
   <div class="evidence-content">
@@ -618,11 +667,16 @@ notesToggle.addEventListener('click', () => {
   if (notes) notes.showModal();
 });
 const back = document.getElementById('back'), forward = document.getElementById('forward');
+const pricingSlide = document.getElementById('pricing-slide');
+const membershipOffer = document.getElementById('membership-offer');
 let current = 0, timer, touchX = null, swipedAt = 0;
 function show(index) {
   evidenceDialogs.forEach(dialog => { if (dialog.open) dialog.close(); });
   const nextIndex = Math.max(0, Math.min(index, slides.length - 1));
-  if (nextIndex !== current) slides[current]?.querySelectorAll('.journey-screen video').forEach(video => video.pause());
+  if (nextIndex !== current) {
+    slides[current]?.querySelectorAll('.journey-screen video').forEach(video => video.pause());
+    if (slides[nextIndex] === pricingSlide) membershipOffer.hidden = true;
+  }
   current = nextIndex;
   slides.forEach((slide, i) => {
     slide.classList.toggle('active', i === current);
@@ -634,6 +688,7 @@ function show(index) {
   else notesToggle.removeAttribute('aria-controls');
   back.disabled = current === 0;
   forward.disabled = current === slides.length - 1;
+  forward.setAttribute('aria-label', canRevealMembership() ? '揭晓会员价' : '下一页');
   document.getElementById('page-count').textContent = (current + 1) + ' / ' + slides.length;
 }
 function fromHash() {
@@ -644,20 +699,31 @@ function jump(index) {
   show(index);
   if (location.hash !== '#' + (current + 1)) location.hash = String(current + 1);
 }
+function canRevealMembership() {
+  return slides[current] === pricingSlide && membershipOffer.hidden;
+}
+function advance() {
+  if (canRevealMembership()) {
+    membershipOffer.hidden = false;
+    forward.setAttribute('aria-label', '下一页');
+    return;
+  }
+  jump(current + 1);
+}
 function showControls() {
   document.body.classList.add('show-controls');
   clearTimeout(timer);
   timer = setTimeout(() => document.body.classList.remove('show-controls'), 1300);
 }
 back.onclick = () => jump(current - 1);
-forward.onclick = () => jump(current + 1);
+forward.onclick = advance;
 window.addEventListener('hashchange', fromHash);
 window.addEventListener('keydown', event => {
   if (evidenceDialogs.some(dialog => dialog.open)) return;
   if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('.journey-screen video, .journey-screen iframe')) return;
   if (event.target.closest('button') && [' ', 'Enter'].includes(event.key)) return;
   switch(event.key) {
-    case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': jump(current + 1); break;
+    case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': advance(); break;
     case 'ArrowLeft': case 'ArrowUp': case 'PageUp': jump(current - 1); break;
     case 'Home': jump(0); break;
     case 'End': jump(slides.length - 1); break;
@@ -677,13 +743,17 @@ viewport.addEventListener('touchend', e => {
   if (touchX === null) return;
   const delta = e.changedTouches[0].clientX - touchX;
   touchX = null;
-  if (Math.abs(delta) > 48) { swipedAt = Date.now(); jump(current + (delta < 0 ? 1 : -1)); }
+  if (Math.abs(delta) > 48) {
+    swipedAt = Date.now();
+    if (delta < 0) advance();
+    else jump(current - 1);
+  }
 }, {passive:true});
 viewport.addEventListener('click', event => {
   if (event.target.closest('button, a, .journey-screen video, .journey-screen iframe')) return;
   if (Date.now() - swipedAt < 500) return;
   if (event.clientX < innerWidth * .22) jump(current - 1);
-  else if (event.clientX > innerWidth * .78) jump(current + 1);
+  else if (event.clientX > innerWidth * .78) advance();
   else showControls();
 });
 window.addEventListener('pointermove', showControls);
