@@ -290,25 +290,22 @@ body.show-controls .slide-controls, .slide-controls:hover, .slide-controls:focus
 }
 .mentor-intro strong { color: var(--lime); font-weight: 900; }
 
-/* === 校园推广：课程格子的增长与时时的推荐流程 === */
+/* === 校园推广：推荐意愿调查与时时的邀请流程 === */
 .campus-referral :where(h2,h3,p,figure,ol) { margin: 0; }
 .campus-referral h2 { position: absolute; top: 90px; left: 116px; font-size: 80px; line-height: 1.24; font-weight: 800; }
 .referral-columns { position: absolute; inset: 267px 118px 88px; display: grid; grid-template-columns: 880px 1fr; gap: 94px; }
 .referral-columns h3 { font-size: 43px; line-height: 1.3; font-weight: 720; }
-.referral-case .launch-stat { display: flex; align-items: baseline; gap: 12px; margin-top: 31px; font-size: 46px; font-weight: 650; }
-.launch-stat strong { color: var(--lime); font-size: 93px; line-height: 1.15; font-weight: 850; }
-.referral-case .reach { margin-top: 12px; color: var(--celadon); font-size: 32px; }
-.growth-history { margin-top: 55px !important; width: 824px; }
-.growth-history figcaption { font-size: 23px; color: var(--celadon); }
-.growth-plot { position: relative; width: 100%; height: 245px; margin-top: 15px; }
-.growth-plot svg { display: block; width: 100%; height: 100%; }
-.growth-plot .guide { fill: none; stroke: #71988b; stroke-width: 1.6; }
-.growth-plot .trend { fill: none; stroke: var(--celadon); stroke-width: 5; stroke-linejoin: round; }
-.growth-plot circle { fill: var(--cream); stroke: var(--ink); stroke-width: 3; }
-.growth-plot span { position: absolute; transform: translate(-50%, -100%); line-height: 1.1; white-space: nowrap; }
-.growth-plot .value { font-size: 30px; font-weight: 700; }
-.growth-plot .date { top: 100%; color: var(--celadon); font-size: 24px; }
-.referral-case .referral-source { margin-top: 27px; color: var(--celadon); font-size: 22px; line-height: 1.45; }
+.referral-case { padding-right: 36px; }
+.referral-stat { margin-top: 36px; }
+.referral-stat .percentage { display: block; color: var(--lime); font: 750 138px/1 Arial, sans-serif; letter-spacing: -7px; }
+.referral-stat .percentage small { margin-left: 6px; font-size: .53em; letter-spacing: 0; }
+.referral-stat figcaption { margin-top: 14px; font-size: 39px; line-height: 1.43; font-weight: 650; }
+.referral-bar { width: 100%; height: 12px; background: #41665c; margin-top: 21px; }
+.referral-bar::before { content: ""; display: block; width: 64.8%; height: 100%; background: var(--lime); }
+.referral-case .peer-choice { display: flex; align-items: baseline; gap: 22px; margin-top: 48px; }
+.peer-choice strong { flex: none; font: 700 58px/1.1 Arial, sans-serif; color: var(--celadon); letter-spacing: -2px; }
+.peer-choice span { font-size: 31px; line-height: 1.4; color: var(--cream); }
+.referral-case .referral-source { margin-top: 30px; color: var(--celadon); font-size: 22px; line-height: 1.45; }
 .referral-source a { color: inherit; text-underline-offset: 4px; }
 .share-journey { padding-left: 64px; border-left: 2px solid #52766a; }
 .share-journey ol { padding: 0; list-style: none; margin-top: 54px; }
@@ -507,26 +504,14 @@ body.show-controls .slide-controls, .slide-controls:hover, .slide-controls:focus
   <h2 id="referral-title">这么好用的大学生PA怎么让大家都用上？</h2>
   <div class="referral-columns">
     <div class="referral-case">
-      <h3>大学生课表工具「课程格子」</h3>
-      <p class="launch-stat">上线 10 天内<strong>12万</strong>人注册</p>
-      <p class="reach">注册用户来自 2,000 多所高校</p>
-      <figure class="growth-history">
-        <figcaption>累计注册人数（万人）</figcaption>
-        <div class="growth-plot">
-          <svg viewBox="0 0 824 245" aria-hidden="true">
-            <path class="guide" d="M64 14V201H760"/>
-            <path class="trend" d="M64 199.7 L365.6 135 L760 36"/>
-            <circle cx="64" cy="199.7" r="7"/><circle cx="365.6" cy="135" r="7"/><circle cx="760" cy="36" r="7"/>
-          </svg>
-          <span class="value" style="left:7.77%;top:75%">12</span>
-          <span class="value" style="left:44.37%;top:50%">600</span>
-          <span class="value" style="left:92.23%;top:9%">1,500</span>
-          <span class="date" style="left:7.77%">2012.09</span>
-          <span class="date" style="left:44.37%">2013.10</span>
-          <span class="date" style="left:92.23%">2015.03</span>
-        </div>
+      <h3>大学生愿意安利喜欢的产品吗？</h3>
+      <figure class="referral-stat">
+        <strong class="percentage">64.8<small>%</small></strong>
+        <figcaption>受访大学生表示，愿意把喜欢的产品<br>推荐给亲朋好友。</figcaption>
+        <div class="referral-bar" aria-hidden="true"></div>
       </figure>
-      <p class="referral-source">数据来源　<a href="https://cn.technode.com/post/2012-09-20/40039370431/" target="_blank" rel="noopener">动点科技</a> ／ <a href="https://www.36kr.com/p/1641792765953" target="_blank" rel="noopener">36氪</a> ／ <a href="https://m.cj.sina.cn/page/aHR0cDovL2ZpbmFuY2Uuc2luYS5jb20uY24vcm9sbC8yMDE1MTExNi8yMDE3MjM3ODAxMTAuc2h0bWw?from=redirect" target="_blank" rel="noopener">《财经天下》周刊</a></p>
+      <p class="peer-choice"><strong>61.9%</strong><span>更愿意购买身边人都在用<br>或推荐的品牌。</span></p>
+      <p class="referral-source"><a href="https://www.5iidea.com/contents/40062" target="_blank" rel="noopener">央视市场研究 × 创意星球，2022 年大学生调查</a></p>
     </div>
     <div class="share-journey">
       <h3>从小O的一次推荐开始</h3>
@@ -542,11 +527,12 @@ body.show-controls .slide-controls, .slide-controls:hover, .slide-controls:focus
 <dialog id="referral-notes" class="evidence-dialog" aria-labelledby="referral-notes-title">
   <header class="evidence-head"><h2 id="referral-notes-title">校园推广 · 演讲备注</h2><form method="dialog"><button type="submit" autofocus>返回路演</button></form></header>
   <div class="evidence-content">
-    <p>一个好用的校园工具能传多快？做大学生课表的「课程格子」，上线头十天就有十二万人注册，覆盖两千多所高校。这是创始人当时披露的数据。</p>
+    <p>大家喜欢的东西，会顺手安利给朋友吗？央视市场研究和创意星球问过大学生，接近三分之二的受访者说，遇到喜欢的产品，愿意推荐给亲朋好友。那小O会在什么时候想起把时时推荐给室友呢？</p>
     <p>回到小O的宿舍。室友也在准备秋招，小O就把时时分享给他。室友创建第一个任务，比如“帮我准备周五的后端面试”，这时我们给小O发一张重置券。我们把奖励放在创建任务这一步，希望被邀请来的同学真的用上时时。</p>
-    <h3>案例口径</h3>
-    <p>折线连接课程格子三个注册人数披露点，以月份间隔排布。2012 年 8 月底上线，头十天的 12 万人落在 2012 年 9 月。2013 年 10 月团队披露 600 万注册用户；截至 2015 年 3 月，专访报道为 1,500 万。数字反映整个平台的注册规模，各渠道的贡献未拆分。</p>
-    <p><a href="https://cn.technode.com/post/2012-09-20/40039370431/" target="_blank" rel="noopener">动点科技 · 创始人披露上线十天数据</a> ／ <a href="https://www.36kr.com/p/1641792765953" target="_blank" rel="noopener">36氪 · 团队披露注册用户 600 万</a> ／ <a href="https://m.cj.sina.cn/page/aHR0cDovL2ZpbmFuY2Uuc2luYS5jb20uY24vcm9sbC8yMDE1MTExNi8yMDE3MjM3ODAxMTAuc2h0bWw?from=redirect" target="_blank" rel="noopener">《财经天下》周刊 · 2015 年创始人专访</a></p>
+    <h3>调研出处与题意</h3>
+    <p>央视市场研究（CTR）与创意星球联合发布《青年榜·2022大学生媒介与消费趋势研究》。发布方说明，整份研究基于 3,000 余份调研数据。第 8 页以受访大学生消费者总体为基数。</p>
+    <p>64.8% 说自己愿意把喜欢的产品推荐给亲朋好友。61.9% 说自己更愿意购买身边人都在用或推荐的品牌。两道题分别衡量推荐意愿和品牌购买偏好。时时的邀请转化率、校园传播速度都需要上线后另行验证。</p>
+    <p><a href="https://www.5iidea.com/contents/40062" target="_blank" rel="noopener">联合发布说明</a> · <a href="https://cdn.5iidea.com/undefined/0f3c5c15e23909287ba74327aac7d326.png" target="_blank" rel="noopener">查看第 8 页调查原图</a></p>
   </div>
 </dialog>
 <dialog id="mentor-notes" class="evidence-dialog" aria-labelledby="mentor-notes-title">
